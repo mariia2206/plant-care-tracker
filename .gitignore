@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# База и данные
+server/data/
+*.db
+*.sqlite3
+
+# Переменные окружения
+.env
+.env.local
+
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+client/android/.gradle/
+client/android/local.properties
+client/android/key.properties
+*.jks
+*.keystore
+
+# IDE и ОС
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
