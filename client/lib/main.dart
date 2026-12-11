@@ -27,7 +27,11 @@ class PlantApp extends StatelessWidget {
         theme: ThemeData(colorSchemeSeed: Colors.green, useMaterial3: true),
         home: state.isSignedIn
             ? PlantsScreen(state: state)
-            : LoginScreen(onLogin: state.signIn),
+            : LoginScreen(
+                onLogin: state.signIn,
+                initialBaseUrl: state.api.baseUrl,
+                onSaveBaseUrl: state.setBaseUrl,
+              ),
       ),
     );
   }

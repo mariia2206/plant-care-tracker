@@ -15,9 +15,15 @@ class AppState extends ChangeNotifier {
 
   bool get isSignedIn => account != null;
 
+  static const _baseUrlKey = 'base_url';
+
   Future<void> init() async {
     store = store ?? await LocalStore.open();
     final prefs = await SharedPreferences.getInstance();
+    final savedUrl = prefs.getString(_baseUrlKey);
+    if (savedUrl != null && savedUrl.isNotEmpty) {
+      api.baseUrl = savedUrl;
+    }
     final token = prefs.getString('token');
     final login = prefs.getString('login');
     final expiresRaw = prefs.getString('expires_at');
@@ -40,6 +46,16 @@ class AppState extends ChangeNotifier {
     await prefs.setString('token', session.token);
     await prefs.setString('login', session.login);
     await prefs.setString('expires_at', session.expiresAt.toIso8601String());
+    notifyListeners();
+  }
+
+  /// Сохраняет адрес сервера, выбранный пользователем на экране входа.
+  Future<void> setBaseUrl(String url) async {
+    final normalized = url.trim().replaceAll(RegExp(r'/*$'), '');
+    if (normalized.isEmpty) return;
+    api.baseUrl = normalized;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_baseUrlKey, normalized);
     notifyListeners();
   }
 

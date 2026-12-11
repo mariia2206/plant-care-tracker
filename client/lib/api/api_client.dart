@@ -27,7 +27,9 @@ class ApiClient {
         baseUrl = baseUrl ?? AppConfig.apiBaseUrl;
 
   final http.Client _http;
-  final String baseUrl;
+
+  /// Адрес можно менять во время работы: настройка на экране входа.
+  String baseUrl;
   String? _token;
 
   void setToken(String? token) => _token = token;
