@@ -112,6 +112,14 @@ curl -s https://<ваш-адрес>/plants?limit=5 -H "Authorization: Bearer $TO
 
 ## Публикация в интернете (Render)
 
+**Рабочий адрес API:** https://plant-care-api-22ud.onrender.com
+OpenAPI: https://plant-care-api-22ud.onrender.com/docs · проверка: https://plant-care-api-22ud.onrender.com/health
+
+Сервис развёрнут из этого репозитория через Blueprint; workflow
+`keepalive` пингует `/health` в учебное время, чтобы Render не засыпал.
+
+### Как развернуть заново
+
 Сервер можно держать в облаке бесплатно: HTTPS-адрес постоянный, компьютер
 дома не нужен. В репозитории уже подготовлен `render.yaml`.
 

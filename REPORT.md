@@ -9,8 +9,8 @@
 | Коммит сборки | `56baf15f6531002763e07cc983cc458b71273809` |
 | Ветка | `main` |
 | APK | https://github.com/mariia2206/plant-care-tracker/releases/download/v1.0.0/plant-care.apk |
-| Проверочный HTTPS-адрес API | задаётся в приложении: экран входа → Адрес сервера |
-| OpenAPI | `<адрес>/openapi.json` |
+| Проверочный HTTPS-адрес API | https://plant-care-api-22ud.onrender.com |
+| OpenAPI | https://plant-care-api-22ud.onrender.com/openapi.json |
 | CI | ссылка на последний успешный запуск workflow `ci` |
 
 ## Как воспроизвести сборку
