@@ -37,6 +37,7 @@ jobs:
       - name: Зависимости
         run: flutter pub get
       - name: Анализ
-        run: flutter analyze
+        # info-уровень новых версий SDK не должен валить сборку
+        run: flutter analyze --no-fatal-infos
       - name: Тесты клиента
         run: flutter test

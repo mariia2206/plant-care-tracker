@@ -7,9 +7,7 @@ import '../data/local_store.dart';
 
 /// Состояние приложения: сессия, клиент API и локальный снимок.
 class AppState extends ChangeNotifier {
-  AppState({ApiClient? api, LocalStore? store})
-      : api = api ?? ApiClient(),
-        store = store;
+  AppState({ApiClient? api, this.store}) : api = api ?? ApiClient();
 
   final ApiClient api;
   LocalStore? store;
