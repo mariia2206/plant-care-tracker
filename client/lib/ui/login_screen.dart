@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'api/api_client.dart';
+import '../api/api_client.dart';
 
 /// Экран входа: показывает ожидание и ошибку, не теряет введённые данные.
 class LoginScreen extends StatefulWidget {
