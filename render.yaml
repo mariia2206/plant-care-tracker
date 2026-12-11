@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: plant-care-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    rootDir: server
+    buildCommand: pip install -r requirements.txt
+    startCommand: bash start.sh
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: SESSION_TTL_HOURS
+        value: "8"
+      - key: CORS_ORIGINS
+        value: "*"
